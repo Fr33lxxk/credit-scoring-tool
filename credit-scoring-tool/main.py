@@ -20,7 +20,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Credit Scoring Tool", version="0.3.0", lifespan=lifespan)
+app = FastAPI(title="Credit Scoring Tool", version="0.4.0", lifespan=lifespan)
 app.include_router(auth_router)
 app.include_router(scoring_router)
 app.include_router(history_router)

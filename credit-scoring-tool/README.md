@@ -7,6 +7,7 @@ A full-stack educational web application for calculating and explaining a rule-b
 - Responsive, dependency-free HTML, CSS and JavaScript dashboard, served by FastAPI.
 - Registration, sign-in, score gauge, factor breakdown, model insights and saved score trends.
 - Example financial inputs for a quick demonstration.
+- Side-by-side rule-based score and simulated adverse repayment probability.
 
 - FastAPI endpoints with interactive OpenAPI documentation.
 - Account registration, Argon2id password hashing and expiring JWT authentication.
@@ -14,7 +15,7 @@ A full-stack educational web application for calculating and explaining a rule-b
 - Private, per-account score history persisted in SQLite using SQLAlchemy.
 - Automated unit and API integration tests.
 
-**Educational demonstration only.** The scoring rules are illustrative, not validated lending criteria or a real credit bureau score. Use synthetic data only. The frontend in this edition was newly built from the recovered backend. The later university machine-learning prototype has not been recovered.
+**Educational demonstration only.** The scoring rules are illustrative, not validated lending criteria or a real credit bureau score. Use synthetic data only. The frontend in this edition was newly built from the recovered backend. The later university machine-learning prototype has not been recovered; V0.4.0 introduces a new, reproducible logistic regression demonstration.
 
 ## Screenshots
 
@@ -24,7 +25,7 @@ A full-stack educational web application for calculating and explaining a rule-b
 
 ## Quick start
 
-Requires Python 3.13 (the version used for verification). Clone the repository after publishing, or open the extracted project directory in a terminal.
+Requires Python 3.13 (the version used for verification). Clone the repository and enter its `credit-scoring-tool` subdirectory, or open the extracted project directory in a terminal.
 
 ### Windows (PowerShell)
 
@@ -81,6 +82,30 @@ Example scoring request (synthetic data):
 
 The response contains a score of **908 / 1000**, an **Excellent** band, factor subscores, weighted points and recommendations.
 
+## Machine learning (V0.4.0)
+
+The original weighted score is unchanged. The `/score/calculate` response now includes an `ml` object with the model version and simulated adverse repayment probability (0–1). It is saved alongside the rule-based result in the existing report JSON; no database migration is needed. Earlier reports display no ML estimate.
+
+The logistic regression pipeline standardises five features: missed payments, utilisation, credit age, hard enquiries and total debt divided by annual income. The debt ratio is capped at 3 for ML inference. Training uses 4,000 simulated profiles and stochastic outcomes from a specified logistic probability formula, not real borrower records or labels derived from the weighted score. A fixed seed and stratified 75/25 split make the experiment reproducible. The model is fitted once per process on first use and cached in memory; no downloaded model file is required.
+
+Held-out synthetic test set (1,000 samples), threshold 0.5:
+
+| Metric | Value |
+| --- | ---: |
+| Accuracy | 0.720 |
+| Precision | 0.721 |
+| Recall | 0.666 |
+| F1 | 0.692 |
+| ROC-AUC | 0.797 |
+
+Reproduce the evaluation from the project directory:
+
+```bash
+python -c "from app.services.ml import trained_model; print(trained_model()[1])"
+```
+
+The rule score and probability have different scales and are not interchangeable. The synthetic training distribution is narrower than some accepted form inputs; extrapolated estimates and the clipped debt ratio are limitations. These metrics measure recovery of simulated relationships, not real-world predictive validity, calibration, fairness or lending suitability. Do not use the model to make credit decisions.
+
 ## Scoring methodology
 
 | Factor | Weight |
@@ -102,7 +127,7 @@ app/
   db/           SQLite connection and request-scoped sessions
   models/       User and score report models
   schemas/      Request validation and token response
-  services/     Original rule-based scoring engine
+  services/     Rule-based scoring engine and synthetic logistic regression
   tests/        Scoring unit tests and API integration tests
   static/       Dashboard HTML, CSS and vanilla JavaScript
 docs/           Screenshots using synthetic data
