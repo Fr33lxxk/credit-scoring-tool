@@ -109,12 +109,15 @@ def run_browser(base, client=None):
         page.locator("#calculate").click()
         expect(page.locator("#score-number")).to_have_text("908")
         expect(page.locator("#score-band")).to_have_text("Excellent")
+        expect(page.locator("#comparison-rule")).to_have_text("908 · Excellent")
+        expect(page.locator("#comparison-ml")).to_have_text("6.7%")
         expect(page.locator("#history-rows tr")).to_have_count(1)
         ready()
         page.locator("#missedPayments12m").fill("3")
         page.locator("#calculate").click()
         expect(page.locator("#history-rows tr")).to_have_count(2)
         expect(page.locator("#trend svg")).to_be_visible()
+        assert float(page.locator("#comparison-ml").inner_text().rstrip("%")) > 6.7
         ready()
         page.locator("#load-example").click()
         page.locator("#calculate").click()
@@ -134,6 +137,7 @@ def run_browser(base, client=None):
         ready()
         expect(page.locator("#history-empty")).to_be_visible()
         expect(page.locator("#score-number")).to_have_text("—")
+        expect(page.locator("#comparison-ml")).to_have_text("—")
         page.locator("#logout").click()
         login("demo@example.com")
         expect(page.locator("#history-rows tr")).to_have_count(3)
@@ -157,8 +161,7 @@ def run_browser(base, client=None):
             expect(page.locator("#auth-view")).to_be_visible()
         else:
             # A new document has no in-memory token.
-            page.evaluate("window.location.reload()")
-            page.wait_for_load_state()
+            page.goto("about:blank")
             load()
             expect(page.locator("#auth-view")).to_be_visible()
         assert not errors, errors

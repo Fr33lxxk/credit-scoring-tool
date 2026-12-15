@@ -43,6 +43,9 @@ async function api(path, body, authenticated = false) {
 }
 function bandClass(band) { return ["Poor","Fair","Good","Excellent"].includes(band) ? band.toLowerCase() : ""; }
 function drawScore(result, date) {
+  $("comparison-rule").textContent = result ? `${result.score} · ${result.band}` : "—";
+  const probability = result?.ml?.simulated_risk_probability;
+  $("comparison-ml").textContent = Number.isFinite(probability) ? `${(probability * 100).toFixed(1)}%` : "—";
   $("score-number").textContent = result ? result.score : "—";
   $("score-band").textContent = result ? result.band : "Not assessed";
   $("score-band").className = `pill ${bandClass(result?.band)}`;
