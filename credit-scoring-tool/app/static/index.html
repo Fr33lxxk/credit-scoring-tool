@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore and understand illustrative credit scores with a transparent rule-based model.">
+  <title>CreditScore | Credit insights</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <section id="auth-view" class="auth-layout">
+    <aside class="auth-brand">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span> CreditScore<span class="brand-dot">.</span></div>
+      <div class="auth-intro">
+        <p class="eyebrow">A transparent approach to credit</p>
+        <h1>Understand the numbers behind your score.</h1>
+        <p>Explore five credit factors, calculate an illustrative score and track how it changes over time.</p>
+        <div class="auth-illustration" aria-hidden="true">
+          <div class="sample-label">Illustrative assessment <span>EXAMPLE</span></div>
+          <div class="sample-score">908 <small>/ 1,000</small></div>
+          <div class="sample-track"><span></span></div>
+          <div class="sample-label">Excellent <span>5 weighted factors</span></div>
+        </div>
+      </div>
+      <p class="auth-footer">Portfolio project · Educational use only</p>
+    </aside>
+    <main class="auth-main">
+      <div class="auth-card">
+        <p class="eyebrow">YOUR CREDIT WORKSPACE</p>
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-description" class="muted">Sign in to view your assessments.</p>
+        <div class="auth-tabs" aria-label="Account options">
+          <button type="button" id="login-tab" aria-pressed="true">Sign in</button>
+          <button type="button" id="register-tab" aria-pressed="false">Create account</button>
+        </div>
+        <form id="auth-form">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="demo@example.com" maxlength="255" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password">
+          <p id="password-help" class="field-help" hidden>Use at least 8 characters and a unique demo password.</p>
+          <button id="auth-submit" class="primary wide" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          <p id="auth-message" class="message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="privacy-note">Use fictional financial details and a demo account. This is not a real credit bureau or lending service.</p>
+      </div>
+    </main>
+  </section>
+
+  <div id="dashboard-view" class="layout" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">↗</span> CreditScore<span class="brand-dot">.</span></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav aria-label="Dashboard navigation">
+        <a href="#overview" class="nav-link"><span aria-hidden="true">▦</span> Overview</a>
+        <a href="#assessment" class="nav-link"><span aria-hidden="true">＋</span> New assessment</a>
+        <a href="#history" class="nav-link"><span aria-hidden="true">↗</span> Score history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><strong>About this model</strong><p>A transparent, weighted scoring engine for educational use.</p><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></div>
+        <button id="logout" class="logout" type="button">Sign out <span aria-hidden="true">↗</span></button>
+      </div>
+    </aside>
+    <main class="workspace" id="workspace">
+      <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> Overview</span><div class="account"><span class="avatar" id="avatar" aria-hidden="true">D</span><span id="account-email"></span></div></header>
+      <div class="content">
+        <section id="overview" aria-labelledby="overview-title">
+          <div class="section-heading"><div><p class="eyebrow">CREDIT INSIGHTS</p><h1 id="overview-title" tabindex="-1">Credit overview</h1><p class="muted">Understand your illustrative score and the factors driving it.</p></div><a class="primary" href="#assessment">New assessment <span aria-hidden="true">＋</span></a></div>
+          <div id="dashboard-message" role="status" aria-live="polite" class="message"></div>
+          <div class="summary-grid">
+            <article class="card score-card"><div class="card-heading"><h2>Credit score</h2><span class="pill" id="score-band">Not assessed</span></div>
+              <div class="gauge"><svg viewBox="0 0 240 138" role="img" aria-label="Credit score gauge" id="gauge"><path d="M 20 120 A 100 100 0 0 1 220 120" class="gauge-track" pathLength="100"/><path id="gauge-fill" d="M 20 120 A 100 100 0 0 1 220 120" class="gauge-fill" pathLength="100" stroke-dasharray="0 100"/><text id="score-number" x="120" y="91" class="gauge-number" text-anchor="middle">—</text><text x="120" y="111" class="gauge-caption" text-anchor="middle">out of 1,000</text><text x="20" y="137" class="gauge-caption" text-anchor="middle">0</text><text x="220" y="137" class="gauge-caption" text-anchor="middle">1000</text></svg></div>
+              <p id="score-date" class="card-foot muted">Complete an assessment to see your score.</p>
+            </article>
+            <article class="card factor-card"><div class="card-heading"><h2>Score breakdown</h2><span class="small muted">Weighted model</span></div><div id="factors" class="factors"></div></article>
+          </div>
+          <div class="insights-grid">
+            <article class="card"><div class="card-heading"><h2>Score trend</h2><span class="small muted">Latest 20 reports</span></div><div id="trend" class="trend"><p class="empty">Save at least two assessments to see a trend.</p></div></article>
+            <article class="card"><div class="card-heading"><h2>Model insights</h2><span class="small muted">Next steps</span></div><ul id="recommendations" class="recommendations"><li>Complete an assessment to see insights from the scoring model.</li></ul></article>
+          </div>
+        </section>
+        <section id="assessment" aria-labelledby="assessment-title"><div class="section-heading"><div><p class="eyebrow">ASSESSMENT</p><h2 id="assessment-title" class="section-title">Calculate your score</h2><p class="muted">Enter fictional financial details or load the example below.</p></div></div>
+          <article class="card assessment-card"><div class="card-heading"><h3>Financial profile</h3><button type="button" class="secondary" id="load-example">Use example data</button></div>
+            <form id="score-form"><div class="fields">
+              <div><label for="missedPayments12m">Missed payments</label><input id="missedPayments12m" name="missedPayments12m" type="number" min="0" max="20" step="1" placeholder="0" required><p class="field-help">In the last 12 months</p></div>
+              <div><label for="utilisationPct">Credit utilisation (%)</label><input id="utilisationPct" name="utilisationPct" type="number" min="0" max="100" step="0.01" placeholder="20" required><p class="field-help">Percentage of available credit used</p></div>
+              <div><label for="creditAgeYears">Credit history (years)</label><input id="creditAgeYears" name="creditAgeYears" type="number" min="0" max="100" step="0.01" placeholder="5" required><p class="field-help">Age of credit history</p></div>
+              <div><label for="hardInquiries12m">Hard credit enquiries</label><input id="hardInquiries12m" name="hardInquiries12m" type="number" min="0" max="50" step="1" placeholder="1" required><p class="field-help">In the last 12 months</p></div>
+              <div><label for="annualIncome">Annual income (£)</label><input id="annualIncome" name="annualIncome" type="number" min="0.01" step="0.01" placeholder="30000" required><p class="field-help">Gross annual income</p></div>
+              <div><label for="totalDebt">Total debt (£)</label><input id="totalDebt" name="totalDebt" type="number" min="0" step="0.01" placeholder="2000" required><p class="field-help">Outstanding debt balance</p></div>
+            </div><div class="form-footer"><p class="field-help">Results are saved to your private account history.</p><button class="primary" id="calculate" type="submit">Calculate &amp; save <span aria-hidden="true">→</span></button></div><p id="score-message" class="message" role="status" aria-live="polite"></p></form>
+          </article>
+        </section>
+        <section id="history" aria-labelledby="history-title"><div class="section-heading"><div><p class="eyebrow">REPORTS</p><h2 class="section-title" id="history-title">Assessment history</h2><p class="muted">Review previous results and how your score changes.</p></div><button class="secondary" id="refresh-history" type="button">Refresh history</button></div>
+          <article class="card history-card"><div class="table-wrap"><table><caption class="sr-only">Latest saved credit assessments</caption><thead><tr><th scope="col">Date</th><th scope="col">Score / 1,000</th><th scope="col">Classification</th><th scope="col">Change</th></tr></thead><tbody id="history-rows"></tbody></table></div><p id="history-empty" class="empty">No saved assessments yet.</p><p id="history-status" class="message" role="status" aria-live="polite"></p></article>
+        </section>
+        <footer class="disclaimer"><strong>Educational demonstration.</strong> Scores and insights are illustrative, not validated lending criteria or real credit bureau results. Use synthetic data only. Access tokens are held in memory; refreshing the page requires signing in again.</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
