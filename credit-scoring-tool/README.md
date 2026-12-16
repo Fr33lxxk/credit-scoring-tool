@@ -21,7 +21,9 @@ A full-stack educational web application for calculating and explaining a rule-b
 
 ![Login screen](docs/login.png)
 
-![Credit dashboard with synthetic example assessments](docs/dashboard.png)
+![Credit dashboard with synthetic example assessments and model comparison](docs/overview.png)
+
+[Full dashboard](docs/dashboard.png) · [Mobile layout](docs/mobile.png)
 
 ## Quick start
 
