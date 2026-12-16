@@ -75,6 +75,14 @@
             </article>
             <article class="card factor-card"><div class="card-heading"><h2>Score breakdown</h2><span class="small muted">Weighted model</span></div><div id="factors" class="factors"></div></article>
           </div>
+          <article class="card" id="model-comparison">
+            <div class="card-heading"><h2>Model comparison</h2><span class="small muted">Synthetic data only</span></div>
+            <div class="summary-grid" aria-live="polite">
+              <div><p class="muted small">Rule-based score / 1,000 (higher is better)</p><h3 id="comparison-rule">—</h3></div>
+              <div><p class="muted small">Simulated adverse repayment probability (lower is better)</p><h3 id="comparison-ml">—</h3></div>
+            </div>
+            <p class="field-help" id="comparison-note">Complete a new assessment to compare the models. The ML estimate is not a real-world probability or lending recommendation.</p>
+          </article>
           <div class="insights-grid">
             <article class="card"><div class="card-heading"><h2>Score trend</h2><span class="small muted">Latest 20 reports</span></div><div id="trend" class="trend"><p class="empty">Save at least two assessments to see a trend.</p></div></article>
             <article class="card"><div class="card-heading"><h2>Model insights</h2><span class="small muted">Next steps</span></div><ul id="recommendations" class="recommendations"><li>Complete an assessment to see insights from the scoring model.</li></ul></article>

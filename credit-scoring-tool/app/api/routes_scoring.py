@@ -9,6 +9,7 @@ from app.models.score_report import ScoreReport
 from app.models.user import User
 from app.schemas.scoring import ScoreInput
 from app.services.scoring import calculate_score
+from app.services.ml import predict_risk
 
 router = APIRouter(prefix="/score", tags=["Scoring"])
 
@@ -33,6 +34,7 @@ def score_calculate(
         "subscores": result.subscores,
         "points": result.points,
         "recommendations": result.recommendations,
+        "ml": predict_risk(payload),
     }
     db.add(ScoreReport(user_id=user.id, inputs_json=payload.model_dump_json(),
                        result_json=json.dumps(response), final_score=result.score))
